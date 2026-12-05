@@ -25,4 +25,4 @@ const initDb = async () => {
       console.log('Base de données initialisée')
       return
     } catch (err) {
-      console.log(`Tentative ${i + 1}/10 - DB pas prête, attente
+           console.log(`Tentative ${i + 1}/10 - DB pas prête, attente 3s...`)

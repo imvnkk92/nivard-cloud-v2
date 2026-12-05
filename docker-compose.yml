@@ -1,0 +1,28 @@
+services:
+  backend:
+    image: ${ECR_IMAGE}
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://nivard:nivard123@postgres:5432/nivard
+    depends_on:
+      - postgres
+    networks:
+      - nivard-network
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=nivard
+      - POSTGRES_PASSWORD=nivard123
+      - POSTGRES_DB=nivard
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - nivard-network
+
+volumes:
+  postgres-data:
+
+networks:
+  nivard-network:

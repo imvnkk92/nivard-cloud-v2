@@ -23,6 +23,15 @@ jobs:
       id: login-ecr
       uses: aws-actions/amazon-ecr-login@v1
 
+    - name: Vider les anciennes images ECR
+      run: |
+        OLD=$(aws ecr list-images --repository-name nivard-backend \
+          --region eu-west-3 --query 'imageIds[?!imageTag]' --output json)
+        if [ "$OLD" != "[]" ]; then
+          aws ecr batch-delete-image --repository-name nivard-backend \
+            --region eu-west-3 --image-ids "$OLD"
+        fi
+
     - name: Build and push Docker image
       run: |
         docker build -t ${{ steps.login-ecr.outputs.registry }}/nivard-backend:latest .
